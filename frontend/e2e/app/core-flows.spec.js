@@ -6047,17 +6047,22 @@ test('an upload that was cut comes back to where it stopped, and is not sent twi
       { timeout: 90_000 }
     )
     .toBe(true);
-  const [held] = await unfinished();
-  const stopped = held.offset;
-  expect(held).toMatchObject({ name: 'resumable.bin', size, uploadTo: 'Projects/Resume' });
-  expect(fs.existsSync(path.join(landing, 'resumable.bin'))).toBe(false);
-
   // And now the same file is handed over again, from a page that has been
   // reloaded — the tab that was interrupted is gone, and what tells this one
   // where to carry on from is what the browser kept.
-  await page.unroute('**/api/upload/tus/**');
-  offsets.length = 0;
+  //
+  // The cut stays in place until that tab is gone. It is still retrying, on a
+  // timer, and a retry let through before the reload sends more of the file —
+  // so where the upload stopped is read once nothing is left to move it.
   await page.reload();
+  await page.unroute('**/api/upload/tus/**');
+  const [held] = await unfinished();
+  const stopped = held.offset;
+  expect(stopped).toBeGreaterThan(0);
+  expect(stopped).toBeLessThan(size);
+  expect(held).toMatchObject({ name: 'resumable.bin', size, uploadTo: 'Projects/Resume' });
+  expect(fs.existsSync(path.join(landing, 'resumable.bin'))).toBe(false);
+  offsets.length = 0;
   await pick();
 
   await expect
