@@ -10,6 +10,7 @@ const {
   mergeSystemSection,
   replaceBranding,
   WRITABLE_USER_SETTINGS,
+  TAB_LIMIT_CHOICES,
 } = require('../services/settingsService');
 const { forgetReplacedLogo, replaceLogo } = require('../services/brandingLogo');
 const activityLog = require('../services/activityLog');
@@ -261,6 +262,15 @@ const activitySection = merging('activity', {
   retentionDays: isPositiveNumber,
 });
 
+// How many tabs a row may hold: one of the choices on offer, or nothing stored.
+// This refuses in silence where a stricter section would answer 400, because
+// the setting shipped that way — `sanitizeTabs` has always fallen back rather
+// than refused — and a client that sends a value nobody offers is one that has
+// drifted, which is not worth a failed save.
+const tabsSection = merging('tabs', {
+  maxOpen: (value) => TAB_LIMIT_CHOICES.includes(value),
+});
+
 const executablePath = (label) => (value) => {
   if (value === null || value === '') return null;
   if (typeof value !== 'string') return undefined;
@@ -426,6 +436,7 @@ const SYSTEM_SECTIONS = {
   folderSize: folderSizeSection,
   searchIndex: searchIndexSection,
   ffmpeg: ffmpegSection,
+  tabs: tabsSection,
 };
 
 router.patch(
