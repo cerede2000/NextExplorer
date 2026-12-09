@@ -10062,6 +10062,15 @@
                         }
                       }
                     },
+                    "tabs": {
+                      "type": "object",
+                      "properties": {
+                        "maxOpen": {
+                          "type": "integer",
+                          "description": "How many tabs a row may hold: one of 5, 10, 15 or 20; any other value is stored as 10."
+                        }
+                      }
+                    },
                     "guest": {
                       "type": "object",
                       "properties": {
@@ -10217,6 +10226,15 @@
                       }
                     }
                   },
+                  "tabs": {
+                    "type": "object",
+                    "properties": {
+                      "maxOpen": {
+                        "type": "integer",
+                        "description": "How many tabs a row may hold: one of 5, 10, 15 or 20; any other value is stored as 10."
+                      }
+                    }
+                  },
                   "guest": {
                     "type": "object",
                     "properties": {
@@ -10351,6 +10369,15 @@
                         },
                         "retentionDays": {
                           "type": "integer"
+                        }
+                      }
+                    },
+                    "tabs": {
+                      "type": "object",
+                      "properties": {
+                        "maxOpen": {
+                          "type": "integer",
+                          "description": "How many tabs a row may hold: one of 5, 10, 15 or 20; any other value is stored as 10."
                         }
                       }
                     },
@@ -10535,6 +10562,15 @@
                             },
                             "retentionDays": {
                               "type": "integer"
+                            }
+                          }
+                        },
+                        "tabs": {
+                          "type": "object",
+                          "properties": {
+                            "maxOpen": {
+                              "type": "integer",
+                              "description": "How many tabs a row may hold: one of 5, 10, 15 or 20; any other value is stored as 10."
                             }
                           }
                         },

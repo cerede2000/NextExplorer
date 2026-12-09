@@ -56,6 +56,11 @@ const settings = obj(
     trash: section('Retention and budget.'),
     versions: section('How versions are thinned and kept.'),
     activity: obj({ enabled: bool(), retentionDays: int() }),
+    tabs: obj({
+      maxOpen: int(
+        'How many tabs a row may hold: one of 5, 10, 15 or 20; any other value is stored as 10.'
+      ),
+    }),
     guest: obj({
       defaultView: nullable(
         str('The view a visitor with no account opens a public share in; null for none chosen.', {
