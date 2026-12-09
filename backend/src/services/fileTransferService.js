@@ -16,6 +16,7 @@ const {
   ensureValidName,
 } = require('../utils/pathUtils');
 const { placeWithoutOverwrite } = require('../utils/placeWithoutOverwrite');
+const { RSYNC_PROGRESS_ARGS, parseRsyncProgress } = require('../utils/rsyncProgress');
 const { track: trackInFlight } = require('./inFlightFiles');
 const { ValidationError, ForbiddenError, NotFoundError } = require('../errors/AppError');
 const { ACTIONS, authorizeAndResolve, authorizePath } = require('./authorizationService');
@@ -203,15 +204,6 @@ const indexedDirectorySize = (lookup, absolutePath) => {
   return Number.isFinite(entry?.sizeBytes) ? entry.sizeBytes : null;
 };
 
-const parseRsyncProgress = (line) => {
-  const match = line.match(/^\s*([\d,]+)\s+(\d+)%/);
-  if (!match) return null;
-  return {
-    copiedBytes: Number(match[1].replaceAll(',', '')) || 0,
-    percent: Math.min(100, Number(match[2]) || 0),
-  };
-};
-
 const stopChildProcessGroup = (child, signal) => {
   if (!child?.pid) return;
   try {
@@ -256,7 +248,7 @@ const runRsyncCopy = (
         // Written at the path it is given rather than under a temporary name of
         // rsync's own: that path is hidden and recorded, the temporary is not.
         ...(inPlace ? ['--inplace'] : []),
-        '--info=progress2',
+        ...RSYNC_PROGRESS_ARGS,
         '--outbuf=L',
         '--out-format=%n',
         '--',

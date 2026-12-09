@@ -92,6 +92,22 @@ describe.skipIf(!NATIVE_RSYNC)('a copy through rsync', () => {
     });
   });
 
+  it('reports how far the copy has got, in bytes, as rsync prints it', async () => {
+    const { service, volume } = await setup();
+    const source = path.join(volume, 'big.bin');
+    const copy = path.join(volume, 'big-copy.bin');
+    const size = 8 * 1024 * 1024;
+    await fs.writeFile(source, Buffer.alloc(size, 'x'));
+
+    const reports = [];
+    await service.copyWithNativeRsync(source, copy, (progress) => reports.push(progress));
+
+    // A copy that lands while the bar stays at zero is the failure this holds:
+    // rsync 3.5.2 changed the line, every copy still succeeded, nothing reported.
+    expect(reports.length).toBeGreaterThan(0);
+    expect(reports.at(-1)).toEqual({ copiedBytes: size, percent: 100 });
+  });
+
   it('copies a file beside one of the same name, leaving that one untouched', async () => {
     const { service, volume, user, commands } = await setup();
     await fs.mkdir(path.join(volume, 'Source'), { recursive: true });

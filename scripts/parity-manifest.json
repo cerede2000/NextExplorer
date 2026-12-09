@@ -251,6 +251,13 @@
       "note": "only the eslint-disable comments differ, and upstream's config still needs them: they go with the config"
     },
     {
+      "axis": "*",
+      "match": "^backend/src/utils/rsyncProgress\\.js(:|$)",
+      "verdict": "PORT",
+      "batch": "rsync-progress",
+      "note": "reading what rsync 3.5.2 prints for a copy: the byte count now carries a unit, which stopped every native copy from reporting progress. Offered to upstream, whose parser has the same pattern and whose image will ship that rsync with Alpine 3.24"
+    },
+    {
       "axis": "env",
       "match": "^(COPY_PRESERVE_PERMISSIONS|BULK_DELETE_CONCURRENCY)$",
       "verdict": "DONE",
