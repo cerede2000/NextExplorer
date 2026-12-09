@@ -548,6 +548,7 @@
       "accountApiTokens": "API 令牌",
       "folderSize": "文件夹大小",
       "tabs": "标签页",
+      "guests": "访客",
       "searchIndex": "搜索索引",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "本安装中所有人的标签页浏览行为。",
       "maxOpen": "同时打开的标签页上限",
       "maxOpenHelp": "标签栏不会滚动：达到上限即停止，而不是把标签压窄到看不清。"
+    },
+    "guests": {
+      "title": "访客",
+      "description": "没有账户的人打开公开共享时看到的内容。",
+      "defaultView": "默认视图",
+      "defaultViewHelp": "没有账户的访客打开共享文件夹时使用的视图。他们仍可为自己更改；账户保留各自的偏好。",
+      "unset": "未选择（网格）"
     },
     "searchIndex": {
       "title": "搜索索引",

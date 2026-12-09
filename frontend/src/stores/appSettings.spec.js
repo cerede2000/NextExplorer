@@ -112,6 +112,28 @@ describe('loading', () => {
     });
   });
 
+  /** What visitors open a share in: null is "nothing chosen", which is its own answer. */
+  it('loads what an administrator chose for visitors, and nothing chosen as null', async () => {
+    const settings = useAppSettings();
+    expect(settings.systemSettings.guest).toEqual({ defaultView: null });
+
+    getSettingsApi.mockResolvedValue({ guest: { defaultView: 'photos' } });
+    await settings.load();
+    expect(settings.systemSettings.guest).toEqual({ defaultView: 'photos' });
+  });
+
+  it('keeps what came back from saving the visitors’ view', async () => {
+    const settings = useAppSettings();
+    patchSettingsApi.mockResolvedValue({ guest: { defaultView: 'list' } });
+
+    await settings.save({ guest: { defaultView: 'list' } });
+    expect(settings.systemSettings.guest).toEqual({ defaultView: 'list' });
+
+    patchSettingsApi.mockResolvedValue({ guest: { defaultView: null } });
+    await settings.save({ guest: { defaultView: null } });
+    expect(settings.systemSettings.guest).toEqual({ defaultView: null });
+  });
+
   it('does not read them again for the same person', async () => {
     const settings = useAppSettings();
     await settings.ensureLoaded();

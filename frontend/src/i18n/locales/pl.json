@@ -548,6 +548,7 @@
       "accountApiTokens": "Tokeny API",
       "folderSize": "Rozmiary folderów",
       "tabs": "Karty",
+      "guests": "Goście",
       "searchIndex": "Indeks wyszukiwania",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Jak działa przeglądanie w kartach dla wszystkich w tej instalacji.",
       "maxOpen": "Najwięcej kart naraz",
       "maxOpenHelp": "Pasek nigdy się nie przewija: rząd kończy się tutaj, zamiast zwężać karty nie do odczytania."
+    },
+    "guests": {
+      "title": "Goście",
+      "description": "Co widzi osoba bez konta, która otwiera publiczne udostępnienie.",
+      "defaultView": "Widok domyślny",
+      "defaultViewHelp": "Widok, w którym udostępniony folder otwiera się dla odwiedzających bez konta. Mogą go nadal zmienić dla siebie; konta zachowują własne ustawienie.",
+      "unset": "Brak wyboru (siatka)"
     },
     "searchIndex": {
       "title": "Indeks wyszukiwania",

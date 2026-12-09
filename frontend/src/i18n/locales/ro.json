@@ -548,6 +548,7 @@
       "accountApiTokens": "Jetoane API",
       "folderSize": "Dimensiunea dosarelor",
       "tabs": "File",
+      "guests": "Invitați",
       "searchIndex": "Index de căutare",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Cum funcționează navigarea în file pentru toată lumea pe această instalare.",
       "maxOpen": "Numărul maxim de file",
       "maxOpenHelp": "Bara nu derulează niciodată: rândul se oprește aici în loc să facă filele imposibil de citit."
+    },
+    "guests": {
+      "title": "Invitați",
+      "description": "Ce vede o persoană fără cont când deschide o partajare publică.",
+      "defaultView": "Vizualizare implicită",
+      "defaultViewHelp": "Vizualizarea în care se deschide un folder partajat pentru vizitatorii fără cont. Ei o pot schimba în continuare pentru ei; conturile își păstrează propria preferință.",
+      "unset": "Nicio alegere (grilă)"
     },
     "searchIndex": {
       "title": "Index de căutare",

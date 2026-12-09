@@ -83,6 +83,8 @@ export const useAppSettings = defineStore('appSettings', () => {
     // Off until an administrator asks for it, which is what the server says
     // too: a page that starts by showing the switch on would be a lie.
     activity: { enabled: false, retentionDays: 90 },
+    // Nothing chosen for visitors: the grid, unless the environment says otherwise.
+    guest: { defaultView: null },
   });
 
   // Three-tier settings structure
@@ -236,6 +238,9 @@ export const useAppSettings = defineStore('appSettings', () => {
       if (s?.activity) {
         systemSettings.value.activity = { enabled: false, retentionDays: 90, ...s.activity };
       }
+      if (s?.guest) {
+        systemSettings.value.guest = { defaultView: null, ...s.guest };
+      }
 
       if (userId === authStore.currentUser?.id) {
         loadedForUserId.value = userId;
@@ -386,6 +391,9 @@ export const useAppSettings = defineStore('appSettings', () => {
       }
       if (updated?.activity) {
         systemSettings.value.activity = { enabled: false, retentionDays: 90, ...updated.activity };
+      }
+      if (updated?.guest) {
+        systemSettings.value.guest = { defaultView: null, ...updated.guest };
       }
 
       loaded.value = true;

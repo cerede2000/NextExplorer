@@ -78,4 +78,20 @@ const isPreviewableAudio = (extension = '') => {
   return audioPreviewExtensionsSet.has(extension.toLowerCase());
 };
 
-export { isPreviewableImage, isPreviewableVideo, isPreviewableAudio };
+/**
+ * What the photos view draws: an image or a video, and nothing else.
+ *
+ * One answer for the screen that draws it, the one that says there is nothing
+ * to draw, and the store that must not choose a view with nothing in it —
+ * three copies of this would be three answers the day one of them changed.
+ */
+const isPhotoKind = (kind) => {
+  const extension = (kind || '').toLowerCase();
+  return isPreviewableImage(extension) || isPreviewableVideo(extension);
+};
+
+/** Whether a listing holds anything the photos view would draw. */
+const holdsPhotos = (items) =>
+  (Array.isArray(items) ? items : []).some((item) => isPhotoKind(item?.kind));
+
+export { isPreviewableImage, isPreviewableVideo, isPreviewableAudio, isPhotoKind, holdsPhotos };

@@ -217,6 +217,16 @@ module.exports = {
   ACTIVITY_ENABLED: normalizeBoolean(process.env.ACTIVITY_ENABLED) ?? false,
   ACTIVITY_RETENTION_DAYS: process.env.ACTIVITY_RETENTION_DAYS?.trim() || '90',
 
+  // The view an anonymous visitor to a public share opens in: 'grid', 'list',
+  // 'tab' or 'photos'. A floor, not a lock on the choice's existence: when it is
+  // set the interface cannot move it, and when it is not Settings decides. Only
+  // one of the four counts as a decision, so a typo leaves the choice to Settings
+  // rather than quietly deciding 'grid' for everybody.
+  GUEST_DEFAULT_VIEW: process.env.GUEST_DEFAULT_VIEW?.trim().toLowerCase() || null,
+  GUEST_DEFAULT_VIEW_SET: ['grid', 'list', 'tab', 'photos'].includes(
+    process.env.GUEST_DEFAULT_VIEW?.trim().toLowerCase()
+  ),
+
   // Folder size index
   // Mode: 'off' (default, feature disabled), 'shallow' (size of a folder's
   // direct entries only) or 'full' (recursive size of the whole subtree).

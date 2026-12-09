@@ -15,7 +15,7 @@ import { revealOffset } from '@/utils/revealOffset';
 import LoadingIcon from '@/icons/LoadingIcon.vue';
 import { useSelection } from '@/composables/itemSelection';
 import { useExplorerContextMenu } from '@/composables/contextMenu';
-import { isPreviewableImage, isPreviewableVideo } from '@/config/media';
+import { holdsPhotos } from '@/config/media';
 import { ImagesOutline } from '@vicons/ionicons5';
 import { useViewConfig } from '@/composables/useViewConfig';
 import { DragSelect } from '@coleqiu/vue-drag-select';
@@ -1031,6 +1031,9 @@ const returnToFolder = async () => {
   // was — the position is remembered per view, because the same folder is a
   // different height in each.
   settings.restoreFolderPreferences(ownFolderPath);
+  // Restoring puts a visitor back on the default, and what this tab holds is
+  // already listed, so the default can be weighed against it at once.
+  settings.settleDefaultView(pane.getCurrentPathItems);
   await nextTick();
   await setupLoadMoreObserver();
   await nextTick();
@@ -1245,13 +1248,7 @@ const showNoPhotosMessage = computed(() => {
   const items = pane.getCurrentPathItems;
   if (items.length === 0) return false;
 
-  // Check if any item is an image or video
-  const hasPhotos = items.some((item) => {
-    const kind = (item?.kind || '').toLowerCase();
-    return isPreviewableImage(kind) || isPreviewableVideo(kind);
-  });
-
-  return !hasPhotos;
+  return !holdsPhotos(items);
 });
 
 /**

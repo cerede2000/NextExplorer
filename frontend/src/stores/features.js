@@ -3,6 +3,7 @@ import { setPublishedOrigin } from '@/api/shares.api';
 import { ref } from 'vue';
 import { fetchFeatures } from '@/api';
 import { DEFAULT_TAB_LIMIT } from '@/stores/tabs';
+import { FALLBACK_VIEW, VIEW_MODES } from '@/config/viewModes';
 
 export const useFeaturesStore = defineStore('features', () => {
   const publicUrl = ref('');
@@ -47,6 +48,16 @@ export const useFeaturesStore = defineStore('features', () => {
   // How many tabs a row may hold. The strip never scrolls, so this is what keeps
   // a tab wide enough to read — an administrator's choice, under Settings → Tabs.
   const maxTabs = ref(DEFAULT_TAB_LIMIT);
+  /**
+   * The view somebody with no account opens a public share in, which the server
+   * answers here because `/api/settings` is a request only an account makes.
+   * The grid until it has said, and again if it cannot — the view everybody had
+   * before there was a choice.
+   */
+  const guestDefaultView = ref(FALLBACK_VIEW);
+  // The environment variable that decided it, when one did; null means Settings
+  // may move it.
+  const guestDefaultViewLockedBy = ref(null);
   const terminalEnabled = ref(false);
   const terminalExtensions = ref([]);
   // What this installation adds to what is always comparable side by side. Whatever
@@ -167,6 +178,11 @@ export const useFeaturesStore = defineStore('features', () => {
         // Navigation behavior
         skipHome.value = Boolean(features?.navigation?.skipHome);
         maxTabs.value = Number(features?.tabs?.maxOpen) || DEFAULT_TAB_LIMIT;
+        guestDefaultView.value = VIEW_MODES.includes(features?.guest?.defaultView)
+          ? features.guest.defaultView
+          : FALLBACK_VIEW;
+        guestDefaultViewLockedBy.value =
+          typeof features?.guest?.lockedBy === 'string' ? features.guest.lockedBy : null;
         terminalEnabled.value = Boolean(features?.terminal?.enabled);
         terminalExtensions.value = Array.isArray(features?.terminal?.extensions)
           ? features.terminal.extensions
@@ -216,6 +232,8 @@ export const useFeaturesStore = defineStore('features', () => {
         userVolumesEnabled.value = false;
         skipHome.value = false;
         maxTabs.value = DEFAULT_TAB_LIMIT;
+        guestDefaultView.value = FALLBACK_VIEW;
+        guestDefaultViewLockedBy.value = null;
         terminalEnabled.value = false;
         terminalExtensions.value = [];
         compareExtensions.value = [];
@@ -276,6 +294,8 @@ export const useFeaturesStore = defineStore('features', () => {
     userVolumesEnabled,
     skipHome,
     maxTabs,
+    guestDefaultView,
+    guestDefaultViewLockedBy,
     terminalEnabled,
     terminalExtensions,
     compareExtensions,

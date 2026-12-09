@@ -33,6 +33,20 @@
     },
     {
       "axis": "*",
+      "match": "^frontend/src/(config/viewModes\\.js|views/settings/SettingsGuests\\.vue)(:|$)",
+      "verdict": "PORT",
+      "batch": "guest-default-view",
+      "note": "the view somebody with no account opens a public share in — an administrator's choice, which until now did not exist: `defaultView` was an account preference read through `/api/settings`, a request a visitor holding a share link never makes (cerede2000#15). `GUEST_DEFAULT_VIEW` is the floor and locks the setting, a system setting under Settings → Guests takes over, and nothing configured is the grid; it travels with `/api/features`, which is public and already served under a share's own prefix. The discriminant is having no account and not being on a share: somebody signed in who opens a public link keeps their own preference, and an account that never chose one keeps the application's default. `config/viewModes.js` is the one list of views the stores and the page agree on. `SettingsGuests.vue` is the page, a section of its own because there is no shares section among the administrator's pages to put it under. Two defects came with it and go with it: the photos view shows an empty page on a folder with no image, so a visitor's default of photos falls back to the grid there; and a visitor's own choice of view was dropped at the next folder, because `folderPreference.set` gave up without an account id — it is now kept in the tab for the length of the visit, per folder, and goes with it — the paths carry a share's token, which is the capability to open it."
+    },
+    {
+      "axis": "env",
+      "match": "^GUEST_DEFAULT_VIEW(_SET)?$",
+      "verdict": "PORT",
+      "batch": "guest-default-view",
+      "note": "the environment's answer for the view a public share opens in for somebody with no account, and whether it counts as a decision — only one of the four views does, so a typo leaves the choice to Settings rather than deciding the grid for everybody"
+    },
+    {
+      "axis": "*",
       "match": "^(backend/src/services/uploadFolderTargetService\\.js:(createdFolders|cleanExpiredCreatedFolders|rememberCreatedFolder|holdsOnlyFolders|removeEmptyFolderTree|releaseFolderUploadTarget|absolutePath|identity|stats|entries|entry|key|removed)|backend/src/routes/upload\\.js:removed|backend/tests/services/folder-upload-release\\.test\\.js|frontend/src/api/files\\.api\\.js:releaseFolderUploadTarget|frontend/src/composables/uploadEngine\\.js:(giveBackFolderReservations|rememberReservationFromFiles|firstSegment|named|picked|sourceRoot))$",
       "verdict": "PORT",
       "batch": "give-the-folder-back",
@@ -1731,6 +1745,10 @@
   ],
   "residue": [
     {
+      "match": "^(backend/src/openapi/paths/admin\\.js|backend/src/services/featureSwitches\\.js|docs/configuration/settings\\.md|frontend/src/stores/files/folderTab\\.js|frontend/src/stores/folderPreference\\.js|frontend/src/config/media\\.js)$",
+      "note": "the view somebody with no account opens a public share in, which upstream has no answer for — the `guest-default-view` batch, with the rest of it. `featureSwitches.js` gains `guestDefaultView`, the same rule as the two workers (the environment wins and locks, Settings decides otherwise) read as a function of what Settings holds, since it is asked on every request to `/api/features`; `admin.js` describes the section and the answer; `settings.md` says so. `folderPreference.js` keeps a visitor's choice in the tab for the visit, per folder, where upstream drops it for want of an account id — the visitor's view went back to the default at every navigation, which is a defect of its own and older than this; and `folderTab.js` is the one call that weighs a default of photos against what the folder holds once it is listed, so a share of documents is not an empty page. `media.js` gains `holdsPhotos`, the one answer to \"does this listing hold anything the photos view draws\" that the listing screen, the photo cell and that store each used to work out for themselves."
+    },
+    {
       "match": "^(backend/src/routes/upload\\.js|frontend/src/api/files\\.api\\.js)$",
       "note": "the folder a cancelled drop reserved, given back: `DELETE /api/upload/folder-session` and the call that asks for it. Upstream has neither, so there a drop stopped before a byte went out leaves an empty folder behind and the next try at the same folder takes the next name. Both files differ for other reasons as well — the operations register for the route, the share's own prefix for the client — and the entries below say those."
     },
@@ -2161,6 +2179,10 @@
   ],
   "controls": [
     {
+      "match": "^settings\\.guests\\.defaultView$",
+      "note": "the one choice on the page that says what somebody with no account sees when they open a public share — part of the same batch as the page (`guest-default-view`). The page names it in the label of the control and in its accessible name."
+    },
+    {
       "match": "^(tabs\\.(newTab|closeTab|closeOthers|closeAll|openInNewTab|moveLeft|moveRight|duplicate|pin|unpin|full)|settings\\.tabs\\.maxOpen|\\\"titleFor\\(tab\\)\\\")$",
       "note": "tabs, lot 1: a folder per tab, the kinds a tab can hold, the strip, and the switch that offers any of it — P3-59 when it goes — the strip's own buttons, the name it writes on a tab, the two entries that move a tab along the row, the one that closes every tab, what a full row says, and the number an administrator chooses, and the three the menu gained with the same batch — duplicating a tab, keeping one at the front of the row, and letting it go again"
     },
@@ -2206,6 +2228,10 @@
     }
   ],
   "literals": [
+    {
+      "match": "^frontend/src/views/settings/SettingsGuests\\.vue: Boolean\\(lockedBy\\) \\|\\| saving$",
+      "note": "the control is disabled while the environment decides or a save is in flight — the same expression `SettingsFolderSize.vue` already holds for the same two reasons, in the page that is new with the `guest-default-view` batch"
+    },
     {
       "match": "^frontend/src/components/Terminal(Surface|Host|Panel)\\.vue: ",
       "note": "the same sentences, in the files they moved to: what a terminal is — the session, the socket, the console lines it writes while connecting — came out of the drawer that showed it into `TerminalSurface.vue`, and the drawer itself became `TerminalHost.vue`, which draws one terminal per tab rather than one per window. Nothing here is new on either side; the batches still have them in `TerminalPanel.vue`, which is where they were"

@@ -47,6 +47,7 @@ const settings = reactive({
   // Folders ahead of files unless the reader asked for one list (nxzai#495).
   foldersFirst: true,
   restoreFolderPreferences: vi.fn(),
+  settleDefaultView: vi.fn(),
 });
 const appSettings = { thumbnailsEnabledForSession: true };
 
@@ -579,5 +580,33 @@ describe('fetching a thumbnail nobody asked for', () => {
       false
     );
     expect(fetchThumbnailApi).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * What a folder holds is known only once it has been listed, which is when a
+ * visitor's default view can be weighed against it — a folder with no photos
+ * in it is not shown as the photos view.
+ */
+describe('the view a listing settles', () => {
+  beforeEach(() => settings.settleDefaultView.mockClear());
+
+  it('is weighed against what the folder holds, once it is listed', async () => {
+    await storeInDocs([file('photo.jpg', { kind: 'jpg' })]);
+
+    expect(settings.settleDefaultView).toHaveBeenCalledTimes(1);
+    expect(settings.settleDefaultView).toHaveBeenCalledWith([
+      expect.objectContaining({ name: 'photo.jpg' }),
+    ]);
+  });
+
+  /** How the window shows things is not for a tab nobody is looking at to decide. */
+  it('is not weighed by a tab being prepared behind the one in front', async () => {
+    const store = useFileStore();
+    browse.mockResolvedValue({ items: [file('a.txt')], path: 'Docs' });
+
+    await store.fetchIn('background-tab', 'Docs');
+
+    expect(settings.settleDefaultView).not.toHaveBeenCalled();
   });
 });

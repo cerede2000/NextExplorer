@@ -548,6 +548,7 @@
       "accountApiTokens": "Tokens de API",
       "folderSize": "Tamanho das pastas",
       "tabs": "Abas",
+      "guests": "Convidados",
       "searchIndex": "Índice de busca",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Como a navegação em abas se comporta para todos nesta instalação.",
       "maxOpen": "Máximo de abas ao mesmo tempo",
       "maxOpenHelp": "A barra nunca rola: a fila para aqui em vez de deixar as abas ilegíveis."
+    },
+    "guests": {
+      "title": "Convidados",
+      "description": "O que vê quem não tem conta ao abrir um compartilhamento público.",
+      "defaultView": "Visualização padrão",
+      "defaultViewHelp": "A visualização com que uma pasta compartilhada abre para visitantes sem conta. Eles ainda podem alterá-la para si; as contas mantêm a própria preferência.",
+      "unset": "Sem escolha (grade)"
     },
     "searchIndex": {
       "title": "Índice de busca",

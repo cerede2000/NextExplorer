@@ -548,6 +548,7 @@
       "accountApiTokens": "API 토큰",
       "folderSize": "폴더 크기",
       "tabs": "탭",
+      "guests": "게스트",
       "searchIndex": "검색 색인",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "이 설치에서 모든 사용자에게 적용되는 탭 탐색 동작입니다.",
       "maxOpen": "동시에 열 수 있는 최대 탭 수",
       "maxOpenHelp": "탭 막대는 스크롤되지 않습니다. 읽을 수 없을 만큼 좁아지는 대신 여기서 멈춥니다."
+    },
+    "guests": {
+      "title": "게스트",
+      "description": "계정이 없는 사람이 공개 공유를 열 때 보게 되는 화면입니다.",
+      "defaultView": "기본 보기",
+      "defaultViewHelp": "계정이 없는 방문자에게 공유 폴더가 열리는 보기입니다. 방문자는 자신에게만 보기를 바꿀 수 있으며, 계정은 각자의 설정을 유지합니다.",
+      "unset": "선택 안 함 (격자)"
     },
     "searchIndex": {
       "title": "검색 색인",
