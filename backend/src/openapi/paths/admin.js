@@ -56,6 +56,13 @@ const settings = obj(
     trash: section('Retention and budget.'),
     versions: section('How versions are thinned and kept.'),
     activity: obj({ enabled: bool(), retentionDays: int() }),
+    guest: obj({
+      defaultView: nullable(
+        str('The view a visitor with no account opens a public share in; null for none chosen.', {
+          enum: ['grid', 'list', 'tab', 'photos', null],
+        })
+      ),
+    }),
   },
   [],
   {
@@ -181,6 +188,15 @@ module.exports = {
                 url: nullable(str()),
                 origin: nullable(str()),
                 origins: arrayOf(str()),
+              }),
+              guest: obj({
+                defaultView: str(
+                  'The view somebody with no account opens a public share in. An account keeps its own preference.',
+                  { enum: ['grid', 'list', 'tab', 'photos'] }
+                ),
+                lockedBy: nullable(
+                  str('The environment variable that decided it, which Settings cannot move.')
+                ),
               }),
               version: obj({ app: str(), gitCommit: str(), gitBranch: str(), repoUrl: str() }),
             },

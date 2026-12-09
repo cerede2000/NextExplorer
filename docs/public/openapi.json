@@ -10061,6 +10061,16 @@
                           "type": "integer"
                         }
                       }
+                    },
+                    "guest": {
+                      "type": "object",
+                      "properties": {
+                        "defaultView": {
+                          "type": ["string", "null"],
+                          "description": "The view a visitor with no account opens a public share in; null for none chosen.",
+                          "enum": ["grid", "list", "tab", "photos", null]
+                        }
+                      }
                     }
                   },
                   "description": "Every section is answered to an administrator; to anybody else, only `branding` and `user`. A section sent replaces what it names and leaves the rest."
@@ -10206,6 +10216,16 @@
                         "type": "integer"
                       }
                     }
+                  },
+                  "guest": {
+                    "type": "object",
+                    "properties": {
+                      "defaultView": {
+                        "type": ["string", "null"],
+                        "description": "The view a visitor with no account opens a public share in; null for none chosen.",
+                        "enum": ["grid", "list", "tab", "photos", null]
+                      }
+                    }
                   }
                 },
                 "description": "Every section is answered to an administrator; to anybody else, only `branding` and `user`. A section sent replaces what it names and leaves the rest."
@@ -10331,6 +10351,16 @@
                         },
                         "retentionDays": {
                           "type": "integer"
+                        }
+                      }
+                    },
+                    "guest": {
+                      "type": "object",
+                      "properties": {
+                        "defaultView": {
+                          "type": ["string", "null"],
+                          "description": "The view a visitor with no account opens a public share in; null for none chosen.",
+                          "enum": ["grid", "list", "tab", "photos", null]
                         }
                       }
                     }
@@ -10505,6 +10535,16 @@
                             },
                             "retentionDays": {
                               "type": "integer"
+                            }
+                          }
+                        },
+                        "guest": {
+                          "type": "object",
+                          "properties": {
+                            "defaultView": {
+                              "type": ["string", "null"],
+                              "description": "The view a visitor with no account opens a public share in; null for none chosen.",
+                              "enum": ["grid", "list", "tab", "photos", null]
                             }
                           }
                         }
@@ -10683,6 +10723,20 @@
                           "items": {
                             "type": "string"
                           }
+                        }
+                      }
+                    },
+                    "guest": {
+                      "type": "object",
+                      "properties": {
+                        "defaultView": {
+                          "type": "string",
+                          "description": "The view somebody with no account opens a public share in. An account keeps its own preference.",
+                          "enum": ["grid", "list", "tab", "photos"]
+                        },
+                        "lockedBy": {
+                          "type": ["string", "null"],
+                          "description": "The environment variable that decided it, which Settings cannot move."
                         }
                       }
                     },

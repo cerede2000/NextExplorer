@@ -31,12 +31,31 @@ router.get('/features', async (_req, res) => {
   // Probed once at startup, then cached — this await is effectively free.
   const archiveExtensions = await getSupportedArchiveExtensions().catch(() => ['zip']);
   const switches = featureSwitches.snapshot();
+  // The system settings, read once for everything below that wants them: this
+  // is the one public door, asked on every page load, and the tab limit, the
+  // upload policy and the visitors' view are three answers to one read. A read
+  // that fails is one failure, answered the same way by each: null.
+  const systemSettings = getSystemSettings().catch(() => null);
+
   // How many tabs a row may hold: an administrator's choice, read the same way
   // the trash and the versions read theirs, and with the same fallback if the
   // settings cannot be reached at all.
-  const tabs = await getSystemSettings().then(
-    (settings) => settings.tabs,
-    () => ({ maxOpen: DEFAULT_TAB_LIMIT })
+  const tabs = await systemSettings.then((settings) =>
+    settings ? settings.tabs : { maxOpen: DEFAULT_TAB_LIMIT }
+  );
+
+  /**
+   * What somebody with no account opens a public share in.
+   *
+   * Read here and not from `/api/settings`, which answers an account: a
+   * visitor holding a share link has none, never asks it, and so never
+   * learned a view of their own to start from. This is the door they already
+   * come through. The environment's `GUEST_DEFAULT_VIEW` wins and locks the
+   * setting; failing that the stored one, and failing that — including when
+   * the settings cannot be read — the grid.
+   */
+  const guest = await systemSettings.then((settings) =>
+    featureSwitches.guestDefaultView(settings?.guest?.defaultView)
   );
 
   /**
@@ -53,10 +72,7 @@ router.get('/features', async (_req, res) => {
    * request, and the one thing that would have rescued a larger one was the
    * fallback they could not know about.
    */
-  const uploads = await getSystemSettings().then(
-    (settings) => settings.uploads || {},
-    () => ({})
-  );
+  const uploads = await systemSettings.then((settings) => settings?.uploads || {});
   const payload = {
     public: {
       url: publicConfig?.url || null,
@@ -144,6 +160,12 @@ router.get('/features', async (_req, res) => {
     // scrolls, so the number is what keeps a tab wide enough to read.
     tabs: {
       maxOpen: tabs.maxOpen,
+    },
+    // The view a visitor with no account starts in. An account never reads
+    // this: it has its own preference, or the application's default.
+    guest: {
+      defaultView: guest.view,
+      lockedBy: guest.lockedBy,
     },
     // What this installation adds to what is always comparable, which is whatever
     // the text editor can open — the client already has that list, and a second copy

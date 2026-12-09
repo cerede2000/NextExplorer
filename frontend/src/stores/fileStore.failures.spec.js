@@ -36,6 +36,7 @@ vi.mock('@/stores/settings', () => ({
   useSettingsStore: () => ({
     sortBy: { by: 'name', order: 'asc' },
     restoreFolderPreferences: vi.fn(),
+    settleDefaultView: vi.fn(),
   }),
 }));
 

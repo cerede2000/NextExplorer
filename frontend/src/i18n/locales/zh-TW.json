@@ -548,6 +548,7 @@
       "accountApiTokens": "API 權杖",
       "folderSize": "檔案夾大小",
       "tabs": "分頁",
+      "guests": "訪客",
       "searchIndex": "搜尋索引",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "本安裝中所有人的分頁瀏覽行為。",
       "maxOpen": "同時開啟的分頁上限",
       "maxOpenHelp": "分頁列不會捲動：達到上限即停止，而不是把分頁壓窄到看不清。"
+    },
+    "guests": {
+      "title": "訪客",
+      "description": "沒有帳號的人開啟公開分享時看到的內容。",
+      "defaultView": "預設檢視",
+      "defaultViewHelp": "沒有帳號的訪客開啟分享資料夾時使用的檢視。他們仍可為自己變更；帳號則保留各自的偏好。",
+      "unset": "未選擇（格狀）"
     },
     "searchIndex": {
       "title": "搜尋索引",

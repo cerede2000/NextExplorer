@@ -548,6 +548,7 @@
       "accountApiTokens": "API-Token",
       "folderSize": "Ordnergrößen",
       "tabs": "Tabs",
+      "guests": "Gäste",
       "searchIndex": "Suchindex",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Wie das Browsen in Tabs für alle auf dieser Installation funktioniert.",
       "maxOpen": "Höchstzahl gleichzeitiger Tabs",
       "maxOpenHelp": "Die Leiste scrollt nie: Die Reihe endet hier, statt Tabs unlesbar schmal zu machen."
+    },
+    "guests": {
+      "title": "Gäste",
+      "description": "Was jemand ohne Konto sieht, der eine öffentliche Freigabe öffnet.",
+      "defaultView": "Standardansicht",
+      "defaultViewHelp": "Die Ansicht, in der sich ein freigegebener Ordner für Besucher ohne Konto öffnet. Sie können sie für sich ändern; Konten behalten ihre eigene Einstellung.",
+      "unset": "Keine Auswahl (Raster)"
     },
     "searchIndex": {
       "title": "Suchindex",

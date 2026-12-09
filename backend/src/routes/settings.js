@@ -9,6 +9,7 @@ const {
   checkSystemSection,
   mergeSystemSection,
   replaceBranding,
+  sanitizeGuest,
   WRITABLE_USER_SETTINGS,
 } = require('../services/settingsService');
 const { forgetReplacedLogo, replaceLogo } = require('../services/brandingLogo');
@@ -414,6 +415,30 @@ const folderSizeSection = background({
   variable: 'FOLDER_SIZE_MODE',
 });
 
+/**
+ * What a visitor with no account opens a public share in.
+ *
+ * Refused rather than stored while the environment decides it, for the reason
+ * the two workers are: an administrator who changes it and sees nothing happen
+ * is owed the variable that is in the way. A view that is not one of the four
+ * is refused too, never read as the grid. `null` clears the choice.
+ */
+const guestSection = {
+  check: (section) => {
+    if (!Object.prototype.hasOwnProperty.call(section, 'defaultView')) return null;
+    if (featureSwitches.guestDefaultView(null).lockedBy) {
+      throw new ValidationError(
+        'GUEST_DEFAULT_VIEW is set in the environment, so this is decided there and not here.'
+      );
+    }
+    return {
+      defaultView: sanitizeGuest({ defaultView: section.defaultView }, { strict: true })
+        .defaultView,
+    };
+  },
+  write: (update) => mergeSection('system', 'guest', update),
+};
+
 /** Every section only an administrator may write, and what writes it. */
 const SYSTEM_SECTIONS = {
   thumbnails: thumbnailsSection,
@@ -426,6 +451,7 @@ const SYSTEM_SECTIONS = {
   folderSize: folderSizeSection,
   searchIndex: searchIndexSection,
   ffmpeg: ffmpegSection,
+  guest: guestSection,
 };
 
 router.patch(

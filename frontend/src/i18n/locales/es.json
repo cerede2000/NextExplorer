@@ -548,6 +548,7 @@
       "accountApiTokens": "Tokens de API",
       "folderSize": "Tamaño de carpetas",
       "tabs": "Pestañas",
+      "guests": "Invitados",
       "searchIndex": "Índice de búsqueda",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Cómo se comporta la navegación por pestañas para todos en esta instalación.",
       "maxOpen": "Máximo de pestañas a la vez",
       "maxOpenHelp": "La barra nunca se desplaza: la fila se detiene aquí en lugar de dejar pestañas ilegibles."
+    },
+    "guests": {
+      "title": "Invitados",
+      "description": "Lo que ve quien no tiene cuenta al abrir un recurso compartido público.",
+      "defaultView": "Vista predeterminada",
+      "defaultViewHelp": "La vista con la que se abre una carpeta compartida para los visitantes sin cuenta. Pueden cambiarla para sí mismos; las cuentas conservan su propia preferencia.",
+      "unset": "Sin elegir (cuadrícula)"
     },
     "searchIndex": {
       "title": "Índice de búsqueda",

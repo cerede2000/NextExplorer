@@ -23,6 +23,7 @@ import {
   ClipboardDocumentListIcon,
   ClockIcon,
   CommandLineIcon,
+  EyeIcon,
 } from '@heroicons/vue/24/outline';
 
 const router = useRouter();
@@ -128,6 +129,12 @@ const adminCategories = [
     i18nKey: 'tabs',
     name: 'Tabs',
     icon: Squares2X2Icon,
+  },
+  {
+    key: 'guests',
+    i18nKey: 'guests',
+    name: 'Guests',
+    icon: EyeIcon,
   },
   {
     key: 'search-index',

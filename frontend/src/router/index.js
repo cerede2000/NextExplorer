@@ -11,6 +11,7 @@ import SettingsFfmpeg from '@/views/settings/SettingsFfmpeg.vue';
 import SettingsUploads from '@/views/settings/SettingsUploads.vue';
 import SettingsSearchIndex from '@/views/settings/SettingsSearchIndex.vue';
 import SettingsTabs from '@/views/settings/SettingsTabs.vue';
+import SettingsGuests from '@/views/settings/SettingsGuests.vue';
 import SettingsFolderSize from '@/views/settings/SettingsFolderSize.vue';
 import SettingsAccessControl from '@/views/settings/SettingsAccessControl.vue';
 import SettingsComingSoon from '@/views/settings/SettingsComingSoon.vue';
@@ -92,6 +93,11 @@ const router = createRouter({
             {
               path: 'tabs',
               component: SettingsTabs,
+              meta: { requiresAdmin: true },
+            },
+            {
+              path: 'guests',
+              component: SettingsGuests,
               meta: { requiresAdmin: true },
             },
             {

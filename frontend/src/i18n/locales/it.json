@@ -548,6 +548,7 @@
       "accountApiTokens": "Token API",
       "folderSize": "Dimensioni cartelle",
       "tabs": "Schede",
+      "guests": "Ospiti",
       "searchIndex": "Indice di ricerca",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Come si comporta la navigazione a schede per tutti su questa installazione.",
       "maxOpen": "Numero massimo di schede",
       "maxOpenHelp": "La barra non scorre mai: la fila si ferma qui invece di rendere le schede illeggibili."
+    },
+    "guests": {
+      "title": "Ospiti",
+      "description": "Ciò che vede chi non ha un account quando apre una condivisione pubblica.",
+      "defaultView": "Vista predefinita",
+      "defaultViewHelp": "La vista con cui si apre una cartella condivisa per i visitatori senza account. Possono comunque cambiarla per sé; gli account mantengono la propria preferenza.",
+      "unset": "Nessuna scelta (griglia)"
     },
     "searchIndex": {
       "title": "Indice di ricerca",

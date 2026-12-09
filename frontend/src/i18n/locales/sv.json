@@ -548,6 +548,7 @@
       "accountApiTokens": "API-nycklar",
       "folderSize": "Mappstorlekar",
       "tabs": "Flikar",
+      "guests": "Gäster",
       "searchIndex": "Sökindex",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Hur flikbläddring fungerar för alla i den här installationen.",
       "maxOpen": "Högsta antal flikar samtidigt",
       "maxOpenHelp": "Listen rullar aldrig: raden stannar här i stället för att göra flikarna oläsligt smala."
+    },
+    "guests": {
+      "title": "Gäster",
+      "description": "Vad den som saknar konto ser när hen öppnar en offentlig delning.",
+      "defaultView": "Standardvy",
+      "defaultViewHelp": "Vyn som en delad mapp öppnas i för besökare utan konto. De kan fortfarande ändra den för sig själva; konton behåller sin egen inställning.",
+      "unset": "Inget val (rutnät)"
     },
     "searchIndex": {
       "title": "Sökindex",

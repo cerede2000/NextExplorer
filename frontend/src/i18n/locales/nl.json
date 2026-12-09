@@ -548,6 +548,7 @@
       "accountApiTokens": "API-tokens",
       "folderSize": "Mapgroottes",
       "tabs": "Tabbladen",
+      "guests": "Gasten",
       "searchIndex": "Zoekindex",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Hoe bladeren met tabbladen werkt voor iedereen op deze installatie.",
       "maxOpen": "Maximaal aantal tabbladen",
       "maxOpenHelp": "De balk schuift nooit: de rij stopt hier in plaats van tabbladen onleesbaar smal te maken."
+    },
+    "guests": {
+      "title": "Gasten",
+      "description": "Wat iemand zonder account ziet bij het openen van een openbare share.",
+      "defaultView": "Standaardweergave",
+      "defaultViewHelp": "De weergave waarin een gedeelde map opent voor bezoekers zonder account. Zij kunnen die voor zichzelf nog wijzigen; accounts houden hun eigen voorkeur.",
+      "unset": "Geen keuze (raster)"
     },
     "searchIndex": {
       "title": "Zoekindex",

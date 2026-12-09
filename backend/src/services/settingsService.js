@@ -425,6 +425,28 @@ const sanitizeTabs = (tabs = {}) => {
 };
 
 /**
+ * What somebody with no account sees: the view a public share opens in.
+ *
+ * `defaultView` is one of the four views, or null for "nothing chosen here",
+ * which the environment and then the grid answer for. It is a system setting
+ * and not a preference: a visitor has no account to keep one in, and
+ * `/api/settings` — where the preferences live — is not a request they make.
+ *
+ * Saved (`strict: true`), a view that is not one of the four is refused, as the
+ * account preference refuses it; read back, one that cannot stand is null. It
+ * is never turned into the grid on the way in: a typo would then read as a
+ * choice and put the visitors' view back where it was without a word.
+ */
+const sanitizeGuest = (guest = {}, { strict = false } = {}) => {
+  const source = guest && typeof guest === 'object' ? guest : {};
+  const view = asViewMode(source.defaultView);
+  if (view === undefined && strict) {
+    throw new ValidationError(`defaultView is not a view: ${VIEW_MODES.join(', ')}.`);
+  }
+  return { defaultView: view ?? null };
+};
+
+/**
  * Get public settings (branding only, no auth required)
  */
 const getPublicSettings = async () => {
@@ -525,6 +547,7 @@ const getSystemSettings = async () => {
   const activity = {};
   const ffmpeg = {};
   const tabs = {};
+  const guest = {};
 
   for (const row of rows) {
     try {
@@ -548,6 +571,8 @@ const getSystemSettings = async () => {
         Object.assign(ffmpeg, JSON.parse(row.value));
       } else if (row.key === 'tabs') {
         Object.assign(tabs, JSON.parse(row.value));
+      } else if (row.key === 'guest') {
+        Object.assign(guest, JSON.parse(row.value));
       }
     } catch (_) {
       // Skip invalid JSON
@@ -563,6 +588,7 @@ const getSystemSettings = async () => {
     activity: sanitizeActivity(activity),
     ffmpeg: sanitizeFfmpeg(ffmpeg),
     tabs: sanitizeTabs(tabs),
+    guest: sanitizeGuest(guest),
     folderSize: {
       ...sanitizeFolderSize(folderSize),
       environmentExcludedPaths: folderSizeExclusions.snapshot().environmentExcludedPaths,
@@ -602,6 +628,7 @@ const getSettingsForUser = async (user) => {
       result.versions = systemSettings.versions;
       result.activity = systemSettings.activity;
       result.ffmpeg = systemSettings.ffmpeg;
+      result.guest = systemSettings.guest;
     }
   }
 
@@ -881,6 +908,7 @@ const sanitizeSystemSetting = (key, value) => {
   if (key === 'trash') return sanitizeTrash(value);
   if (key === 'activity') return sanitizeActivity(value);
   if (key === 'tabs') return sanitizeTabs(value);
+  if (key === 'guest') return sanitizeGuest(value);
   if (key === 'versions') return sanitizeVersions(value);
   if (key === 'ffmpeg') return sanitizeFfmpeg(value);
   return value;
@@ -1101,6 +1129,8 @@ module.exports = {
   sanitizeActivity,
   sanitizeFfmpeg,
   sanitizeTabs,
+  sanitizeGuest,
+  VIEW_MODES,
   TAB_LIMIT_CHOICES,
   DEFAULT_TAB_LIMIT,
   getSettingsForUser,

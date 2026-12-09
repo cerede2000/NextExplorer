@@ -128,6 +128,11 @@ export const createFolderTab = ({ onListed, warn } = {}) => {
     items.value = mergeListing(previousItems, incoming);
     data.value = listing;
 
+    // What the folder holds is known now, which is what a visitor's default view
+    // may have to be weighed against. A tab nobody is looking at has no say in
+    // how the window shows things, as above.
+    if (!options.background) useSettingsStore().settleDefaultView(items.value);
+
     onListed?.(items.value);
     return items.value;
   }

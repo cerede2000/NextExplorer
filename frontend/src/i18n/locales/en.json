@@ -548,6 +548,7 @@
       "accountApiTokens": "API tokens",
       "folderSize": "Folder sizes",
       "tabs": "Tabs",
+      "guests": "Guests",
       "searchIndex": "Search index",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "How browsing in tabs behaves for everybody on this installation.",
       "maxOpen": "Most tabs at once",
       "maxOpenHelp": "The strip never scrolls, so the row stops here rather than making tabs too narrow to read."
+    },
+    "guests": {
+      "title": "Guests",
+      "description": "What somebody without an account sees when they open a public share.",
+      "defaultView": "Default view",
+      "defaultViewHelp": "The view a shared folder opens in for visitors without an account. They can still change it for themselves; accounts keep their own preference.",
+      "unset": "Not chosen (grid)"
     },
     "searchIndex": {
       "title": "Search index",

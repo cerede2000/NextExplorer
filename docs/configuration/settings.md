@@ -33,6 +33,13 @@ Customize the appearance and branding of your nextExplorer instance:
 
 These two are the only background workers a page can start. Both read volumes the server already reads and grant nothing over the host; the terminal, the paths, the secrets, proxy trust and whether non-administrators see every volume stay in the environment, because they widen what an administrator's session can do — and a stolen one should not be able to widen them.
 
+## Guests
+
+- **Default view:** The view a shared folder opens in for somebody with no account — grid, list, columns or photos — or _Not chosen_, which is the grid and which takes a choice back. A visitor who changes the view for a folder finds it that way again for as long as they keep that tab open; nothing about them is kept on the server, and nothing of the share links they were sent is kept in the browser once the tab is closed or somebody signs in.
+- **Accounts are not guests:** somebody signed in who opens a public link keeps their own preference, and an account that never chose one gets the grid, whatever is set here.
+- **Photos on a folder without any:** a default of photos falls back to the grid when the folder holds no image or video, since the photos view would show an empty page. A view the visitor picked is never given up this way.
+- **The environment decides when it speaks:** with `GUEST_DEFAULT_VIEW` set to one of `grid`, `list`, `tab` or `photos`, the page shows that view, names the variable, and cannot change it. Anything else in the variable is ignored. With neither set, the grid.
+
 ## About
 
 - **Version, commit and branch** of the build that is running.

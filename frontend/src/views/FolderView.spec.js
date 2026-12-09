@@ -288,6 +288,7 @@ beforeEach(() => {
     // own again — otherwise it comes back looking like somewhere else, and the
     // position it looks up belongs to a view nobody is in.
     restoreFolderPreferences: vi.fn(),
+    settleDefaultView: vi.fn(),
   });
 
   Object.assign(stores.file, {
@@ -1551,6 +1552,22 @@ describe('a folder tab coming back', () => {
     await mountFolder();
 
     expect(stores.settings.restoreFolderPreferences).toHaveBeenCalledWith('Docs');
+  });
+
+  /**
+   * And weighed against what it already holds, since coming back does not list
+   * it again: a visitor put back on a default of photos on a folder with none
+   * would otherwise be on an empty page.
+   */
+  it('weighs the default it comes back to against what the tab already holds', async () => {
+    stores.file.items = [file('a.txt'), file('b.jpg', { kind: 'jpg' })];
+
+    await mountFolder();
+
+    expect(stores.settings.settleDefaultView).toHaveBeenCalledWith([
+      expect.objectContaining({ name: 'a.txt' }),
+      expect.objectContaining({ name: 'b.jpg' }),
+    ]);
   });
 
   it('asks where the reader was under the view it is now in', async () => {

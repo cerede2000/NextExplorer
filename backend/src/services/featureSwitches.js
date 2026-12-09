@@ -75,6 +75,31 @@ const load = async () => {
   return snapshot();
 };
 
+/**
+ * The view an anonymous visitor to a public share opens in.
+ *
+ * The same rule as the two workers, with one difference in how it is read: the
+ * environment's `GUEST_DEFAULT_VIEW` is the floor and decides when it is set,
+ * Settings decides when it is not, and an installation that says nothing gets
+ * the grid, which is what every visitor has always seen.
+ *
+ * It is a function of what Settings holds rather than a copy of it kept here,
+ * because it is read on every request to `/api/features` — the one public door
+ * a visitor with no account comes through, which already reads the settings
+ * for the tab limit — and a copy would have to be told about every save.
+ *
+ * @param {string|null} stored what Settings holds, null when it holds nothing
+ * @returns {{view: string, lockedBy: string|null}}
+ */
+const guestDefaultView = (stored) => {
+  const { VIEW_MODES } = require('./settingsService');
+  const decided = config.guest?.defaultView ?? null;
+  if (env.GUEST_DEFAULT_VIEW_SET === true && VIEW_MODES.includes(decided)) {
+    return { view: decided, lockedBy: 'GUEST_DEFAULT_VIEW' };
+  }
+  return { view: VIEW_MODES.includes(stored) ? stored : 'grid', lockedBy: null };
+};
+
 /** What the page shows: the value in force, and whether it may be moved. */
 const snapshot = () => ({
   searchIndex: {
@@ -138,6 +163,7 @@ module.exports = {
   FOLDER_SIZE_MODES,
   load,
   snapshot,
+  guestDefaultView,
   setSearchIndex,
   setFolderSizeMode,
 };

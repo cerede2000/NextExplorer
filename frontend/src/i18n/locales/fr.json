@@ -548,6 +548,7 @@
       "accountApiTokens": "Jetons d’API",
       "folderSize": "Taille des dossiers",
       "tabs": "Onglets",
+      "guests": "Invités",
       "searchIndex": "Index de recherche",
       "ffmpeg": "FFmpeg"
     },
@@ -1096,6 +1097,13 @@
       "description": "Le comportement de la navigation par onglets pour tout le monde sur cette installation.",
       "maxOpen": "Nombre maximal d’onglets",
       "maxOpenHelp": "La barre ne défile jamais : la rangée s’arrête ici plutôt que de rendre les onglets illisibles."
+    },
+    "guests": {
+      "title": "Invités",
+      "description": "Ce que voit une personne sans compte qui ouvre un partage public.",
+      "defaultView": "Vue par défaut",
+      "defaultViewHelp": "La vue dans laquelle un dossier partagé s'ouvre pour les visiteurs sans compte. Ils peuvent toujours la changer pour eux ; les comptes gardent leur propre préférence.",
+      "unset": "Aucun choix (grille)"
     },
     "searchIndex": {
       "title": "Index de recherche",

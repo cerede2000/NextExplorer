@@ -678,6 +678,14 @@ const activity = (() => {
   };
 })();
 
+// --- Guests ---
+// What an anonymous visitor to a public share opens in, when the environment
+// decided it. null is "not decided": Settings may choose, and failing that the
+// grid. `env` has already refused anything that is not one of the four views.
+const guest = {
+  defaultView: env.GUEST_DEFAULT_VIEW_SET ? env.GUEST_DEFAULT_VIEW : null,
+};
+
 // --- Folder size index ---
 const VALID_FOLDER_SIZE_MODES = new Set(['off', 'shallow', 'full']);
 const folderSizeMode = VALID_FOLDER_SIZE_MODES.has(env.FOLDER_SIZE_MODE)
@@ -890,6 +898,7 @@ module.exports = {
   shares,
   hiddenFiles,
   folderSize,
+  guest,
   performanceDiagnostics,
   archives,
   trash,
