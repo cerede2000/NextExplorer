@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs/promises');
 
 const asyncHandler = require('../utils/asyncHandler');
+const { compareNames } = require('../utils/naturalCompare');
 const { ensureAdmin } = require('../middleware/ensureAdmin');
 const { ForbiddenError, NotFoundError, ValidationError } = require('../errors/AppError');
 const { getById } = require('../services/users');
@@ -177,7 +178,7 @@ router.get(
         name: entry.name,
         path: path.join(targetPath, entry.name),
       }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => compareNames(a.name, b.name));
 
     // Compute parent path (if not at root)
     const parentPath = path.dirname(targetPath);

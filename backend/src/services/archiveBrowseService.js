@@ -6,6 +6,7 @@ const path = require('path');
 
 const { archives } = require('../config/index');
 const { AppError } = require('../errors/AppError');
+const { compareNames } = require('../utils/naturalCompare');
 const { isArchivePasswordError, TAR_WRAPPER_EXTENSIONS } = require('./archiveService');
 const { cachedInnerArchive, cachedSolidTree, existingSolidTree } = require('./archiveCacheService');
 
@@ -209,7 +210,7 @@ const levelOf = (entries, inside) => {
 
   if (folders.size > 0 || files.length > 0) exists = true;
 
-  const byName = (left, right) => left.name.localeCompare(right.name);
+  const byName = (left, right) => compareNames(left.name, right.name);
   return {
     exists,
     entries: [...[...folders.values()].sort(byName), ...files.sort(byName)],

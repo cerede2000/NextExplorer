@@ -6,6 +6,7 @@ const readline = require('readline');
 
 const { normalizeRelativePath } = require('../utils/pathUtils');
 const { pathExists } = require('../utils/fsUtils');
+const { compareNames } = require('../utils/naturalCompare');
 const { excludedFiles, hiddenFiles, search: searchConfig } = require('../config/index');
 const { resolvePathWithAccess, getAccessInfo } = require('../services/accessManager');
 const asyncHandler = require('../utils/asyncHandler');
@@ -1289,7 +1290,7 @@ router.get(
       // are equal on every earlier test and would otherwise land in whatever
       // order the catalogue happened to hold them.
       const byLength = a.name.length - b.name.length;
-      return byLength || a.name.localeCompare(b.name) || fullPath(a).localeCompare(fullPath(b));
+      return byLength || compareNames(a.name, b.name) || compareNames(fullPath(a), fullPath(b));
     });
 
     // The same ladder for what was found by its contents, with relevance at the
@@ -1307,7 +1308,7 @@ router.get(
     contentItems.sort((a, b) => {
       const scored = typeof a.score === 'number' && typeof b.score === 'number';
       if (scored && a.score !== b.score) return a.score - b.score;
-      return fullPath(a).localeCompare(fullPath(b));
+      return compareNames(fullPath(a), fullPath(b));
     });
 
     const combined = buildPage({ names: items, contents: contentItems, limit });

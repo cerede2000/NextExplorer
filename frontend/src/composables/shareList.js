@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue';
+import { compareNames } from '@/stores/files/sorting';
 
 /**
  * Filtering, searching and ordering a list of share links.
@@ -58,7 +59,7 @@ export const useShareList = (shares, { labelOf, searchAlso, recentFields }) => {
     }
 
     list.sort((a, b) => {
-      if (sortMode.value === 'label') return labelOf(a).localeCompare(labelOf(b));
+      if (sortMode.value === 'label') return compareNames(labelOf(a), labelOf(b));
       return recentTimestamp(b) - recentTimestamp(a);
     });
 

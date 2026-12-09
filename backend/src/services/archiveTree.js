@@ -8,6 +8,7 @@ const { combineRelativePath, isInsidePersonalRoot } = require('../utils/pathUtil
 const { createUnreachableTally } = require('../utils/unreachableEntries');
 const bytePath = require('../utils/bytePath');
 const { encodeName, displayName } = require('../utils/byteName');
+const { compareNames } = require('../utils/naturalCompare');
 const { getAccessInfo } = require('./accessManager');
 const { createPermissionResolver } = require('./accessControlService');
 const { getSettings } = require('./settingsService');
@@ -123,7 +124,7 @@ const collectArchiveEntries = async (context, sources) => {
       }
     };
 
-    children.sort((a, b) => displayName(a.name).localeCompare(displayName(b.name)));
+    children.sort((a, b) => compareNames(displayName(a.name), displayName(b.name)));
     for (const child of children) {
       const childName = encodeName(child.name);
       const absolutePath = bytePath.join(absoluteDir, child.name);

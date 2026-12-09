@@ -430,6 +430,28 @@ describe('inside a deleted folder', () => {
     ]);
   });
 
+  // nxzai#508: one order on every screen, and a total one — f02 and f2 are
+  // equal to the collator, so the tie is broken rather than left to the disk.
+  it('lists names naturally, and breaks ties the collator leaves', async () => {
+    const item = await trashClient();
+    for (const name of ['v10', 'v9', 'v2', 'f2', 'f02']) {
+      await fs.writeFile(path.join(payloadOf(item), name), name);
+    }
+
+    const result = await operations.listEntries(item.id, '');
+    const files = result.entries.filter((e) => e.kind === 'file').map((e) => e.name);
+
+    expect(files).toEqual(['brief.txt', 'f02', 'f2', 'v2', 'v9', 'v10']);
+  });
+
+  it('orders ties the same way whatever order the disk returned them in', () => {
+    const entries = ['f2', 'f02', 'v10', 'v9'].map((name) => ({ name, kind: 'file' }));
+    const names = (list) => [...list].sort(operations.directoriesFirst).map((e) => e.name);
+
+    expect(names([...entries].reverse())).toEqual(names(entries));
+    expect(names(entries)).toEqual(['f02', 'f2', 'v9', 'v10']);
+  });
+
   it('lists a folder inside it', async () => {
     const item = await trashClient();
 

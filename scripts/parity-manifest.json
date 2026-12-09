@@ -26,6 +26,13 @@
   "rules": [
     {
       "axis": "*",
+      "match": "^(backend/src/utils/naturalCompare\\.js|backend/src/routes/search\\.js|backend/src/routes/userVolumes\\.js|backend/src/services/archiveBrowseService\\.js|backend/src/services/archiveTree\\.js|backend/src/services/pathExclusions\\.js|frontend/src/views/settings/ExcludedPathsSettings\\.vue)(:|$)",
+      "verdict": "PORT",
+      "batch": "natural-name-order",
+      "note": "one order for names on every screen (nxzai#508). The file list ordered `26.10.5` before `26.9.5`, because it compared names as plain text, and the server surfaces that list the same folder — the trash, an archive, the folder browser for volumes, search results, the excluded paths — each used a bare `localeCompare`, so the same folder read differently from one screen to the next. One comparator now, `compareNames`: natural (`9` before `10`), without regard to case or accents, with a binary tie-break so names the collator calls equal (`f02`/`f2`, `a`/`A`) never fall back to whatever order the disk returned, and with the locale pinned to `en-US` on the server and in the browser alike, so a Swedish or Danish machine does not order a folder differently from the server. Goes as one piece: the comparator, its callers, and the tests that fail when a caller goes back to a bare `localeCompare`."
+    },
+    {
+      "axis": "*",
       "match": "^(backend/src/services/uploadFolderTargetService\\.js:(createdFolders|cleanExpiredCreatedFolders|rememberCreatedFolder|holdsOnlyFolders|removeEmptyFolderTree|releaseFolderUploadTarget|absolutePath|identity|stats|entries|entry|key|removed)|backend/src/routes/upload\\.js:removed|backend/tests/services/folder-upload-release\\.test\\.js|frontend/src/api/files\\.api\\.js:releaseFolderUploadTarget|frontend/src/composables/uploadEngine\\.js:(giveBackFolderReservations|rememberReservationFromFiles|firstSegment|named|picked|sourceRoot))$",
       "verdict": "PORT",
       "batch": "give-the-folder-back",
@@ -2122,6 +2129,34 @@
     {
       "match": "^backend/src/routes/auth\\.js$",
       "note": "the sign-in routes, where this side carries OIDC work the batches have not taken up. The one thing the two agree on again is where a provider is told to come back to: the callback address for the native application's hand-off was brought home from upstream rather than written here, so both now name it from the same helper. What is left apart is the rest, and it stays apart until it is sent up."
+    },
+    {
+      "match": "^backend/src/routes/search\\.js$",
+      "note": "a name is ordered by `compareNames` here (natural, case- and accent-blind, tied names told apart by a binary comparison, locale pinned to `en-US`) where upstream still calls a bare `localeCompare`: nxzai#508, the batch `natural-name-order`. The difference is the point of the batch and stays until it is taken."
+    },
+    {
+      "match": "^backend/src/routes/userVolumes\\.js$",
+      "note": "a name is ordered by `compareNames` here (natural, case- and accent-blind, tied names told apart by a binary comparison, locale pinned to `en-US`) where upstream still calls a bare `localeCompare`: nxzai#508, the batch `natural-name-order`. The difference is the point of the batch and stays until it is taken."
+    },
+    {
+      "match": "^backend/src/services/archiveBrowseService\\.js$",
+      "note": "a name is ordered by `compareNames` here (natural, case- and accent-blind, tied names told apart by a binary comparison, locale pinned to `en-US`) where upstream still calls a bare `localeCompare`: nxzai#508, the batch `natural-name-order`. The difference is the point of the batch and stays until it is taken."
+    },
+    {
+      "match": "^backend/src/services/pathExclusions\\.js$",
+      "note": "a name is ordered by `compareNames` here (natural, case- and accent-blind, tied names told apart by a binary comparison, locale pinned to `en-US`) where upstream still calls a bare `localeCompare`: nxzai#508, the batch `natural-name-order`. The difference is the point of the batch and stays until it is taken."
+    },
+    {
+      "match": "^frontend/src/composables/shareList\\.js$",
+      "note": "a name is ordered by `compareNames` here (natural, case- and accent-blind, tied names told apart by a binary comparison, locale pinned to `en-US`) where upstream still calls a bare `localeCompare`: nxzai#508, the batch `natural-name-order`. The difference is the point of the batch and stays until it is taken."
+    },
+    {
+      "match": "^frontend/src/views/settings/ExcludedPathsSettings\\.vue$",
+      "note": "a name is ordered by `compareNames` here (natural, case- and accent-blind, tied names told apart by a binary comparison, locale pinned to `en-US`) where upstream still calls a bare `localeCompare`: nxzai#508, the batch `natural-name-order`. The difference is the point of the batch and stays until it is taken."
+    },
+    {
+      "match": "^frontend/src/views/SharedByMeView\\.vue$",
+      "note": "a name is ordered by `compareNames` here (natural, case- and accent-blind, tied names told apart by a binary comparison, locale pinned to `en-US`) where upstream still calls a bare `localeCompare`: nxzai#508, the batch `natural-name-order`. The difference is the point of the batch and stays until it is taken."
     }
   ],
   "controls": [
