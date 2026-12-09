@@ -629,6 +629,7 @@ const getSettingsForUser = async (user) => {
       result.activity = systemSettings.activity;
       result.ffmpeg = systemSettings.ffmpeg;
       result.guest = systemSettings.guest;
+      result.tabs = systemSettings.tabs;
     }
   }
 
