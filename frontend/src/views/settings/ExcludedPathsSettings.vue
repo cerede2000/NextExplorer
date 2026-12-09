@@ -3,6 +3,7 @@ import { computed, ref, useSlots, watch } from 'vue';
 import { useAppSettings } from '@/stores/appSettings';
 import { useI18n } from 'vue-i18n';
 import FeatureOffNotice from '@/components/settings/FeatureOffNotice.vue';
+import { compareNames } from '@/stores/files/sorting';
 
 /**
  * A list of folders a feature is told to leave alone.
@@ -71,7 +72,7 @@ const addPath = () => {
   if (!props.active) return;
   const path = newPath.value.trim().replace(/^\/+/, '');
   if (!path || localPaths.value.includes(path) || environmentPaths.value.includes(path)) return;
-  localPaths.value = [...localPaths.value, path].sort((a, b) => a.localeCompare(b));
+  localPaths.value = [...localPaths.value, path].sort(compareNames);
   newPath.value = '';
 };
 

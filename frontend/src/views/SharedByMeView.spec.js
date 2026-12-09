@@ -254,6 +254,19 @@ describe('the links you handed out', () => {
   });
 });
 
+describe('the order of names', () => {
+  it('sorts by name with numbers as numbers', async () => {
+    const wrapper = await open([
+      share({ label: 'Share 10', lastAccessedAt: new Date().toISOString() }),
+      share({ label: 'Share 9', createdAt: inThePast }),
+    ]);
+
+    await wrapper.find('[title="Sort"]').trigger('click');
+
+    expect(labels(wrapper)[0]).toContain('Share 9');
+  });
+});
+
 describe('who a link is shared with', () => {
   it('names up to three people and counts the others it could find', async () => {
     fetchShareableUsers.mockResolvedValue({

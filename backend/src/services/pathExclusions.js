@@ -1,6 +1,7 @@
 const path = require('path');
 
 const { normalizeRelativePath } = require('../utils/pathUtils');
+const { compareNames } = require('../utils/naturalCompare');
 
 /**
  * Two lists of folders a background pass should leave alone.
@@ -22,7 +23,7 @@ const { normalizeRelativePath } = require('../utils/pathUtils');
  * other's list.
  */
 
-const unique = (paths) => [...new Set(paths)].sort((left, right) => left.localeCompare(right));
+const unique = (paths) => [...new Set(paths)].sort(compareNames);
 
 const sanitizePaths = (value) => {
   const values = Array.isArray(value)

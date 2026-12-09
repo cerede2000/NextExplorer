@@ -41,6 +41,7 @@ const zones = require('./zones');
 const { createUnreachableTally } = require('../../utils/unreachableEntries');
 const bytePath = require('../../utils/bytePath');
 const { encodeName, displayName, needsEncoding } = require('../../utils/byteName');
+const { compareNames } = require('../../utils/naturalCompare');
 
 /** Items with an operation running in this process; recovery leaves them alone. */
 const inflight = new Set();
@@ -798,7 +799,7 @@ const LIST_BATCH = 64;
 const directoriesFirst = (left, right) => {
   const leftIsDirectory = left.kind === 'directory';
   if (leftIsDirectory !== (right.kind === 'directory')) return leftIsDirectory ? -1 : 1;
-  return left.name.localeCompare(right.name, undefined, { numeric: true, sensitivity: 'base' });
+  return compareNames(left.name, right.name);
 };
 
 /**
@@ -1392,6 +1393,8 @@ const recoverZone = async (zone, { breakerRatio = 0.2, breakerMinimum = 5 } = {}
 
 module.exports = {
   ITEM_ID_PATTERN,
+  // Exported for tests: the order needs input in an order the disk will not give.
+  directoriesFirst,
   inflight,
   measure,
   // Exported for tests: this is the one copy in the application that must not

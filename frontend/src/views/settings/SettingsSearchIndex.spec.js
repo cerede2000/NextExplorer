@@ -75,6 +75,26 @@ describe('the search index settings page', () => {
     expect(wrapper.text()).not.toContain('No path configured');
   });
 
+  it('keeps the paths it adds in natural order', async () => {
+    useFeaturesStore().searchIndexEnabled = true;
+    useAppSettings().systemSettings.searchIndex = {
+      excludedPaths: [],
+      environmentExcludedPaths: [],
+    };
+    const wrapper = mountTab();
+    const input = wrapper.find('input');
+    const add = wrapper.findAll('button').find((b) => b.text() === 'Add');
+
+    for (const path of ['Backups/v10', 'Backups/v9']) {
+      await input.setValue(path);
+      await add.trigger('click');
+    }
+
+    const text = wrapper.text();
+    expect(text.indexOf('Backups/v9')).toBeGreaterThan(-1);
+    expect(text.indexOf('Backups/v9')).toBeLessThan(text.indexOf('Backups/v10'));
+  });
+
   it('says so, once, when there is genuinely nothing', () => {
     useFeaturesStore().searchIndexEnabled = true;
     useAppSettings().systemSettings.searchIndex = {

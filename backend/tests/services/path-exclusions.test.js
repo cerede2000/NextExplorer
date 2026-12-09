@@ -49,6 +49,17 @@ describe('two lists of folders to leave alone', () => {
     expect(changed.removed).toEqual(['Photos/RAW']);
   });
 
+  it('keeps the list in natural order', () => {
+    const exclusions = build();
+    exclusions.setAdminPaths(['Backups/v10', 'Backups/v9', 'Backups/v2']);
+
+    expect(exclusions.snapshot().excludedPaths).toEqual([
+      'Backups/v2',
+      'Backups/v9',
+      'Backups/v10',
+    ]);
+  });
+
   it('matches a folder and everything under it, and nothing beside it', () => {
     const exclusions = build(['Stacks/docker']);
     const scope = { root: path.resolve('/volume') };

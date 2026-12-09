@@ -2,6 +2,7 @@
 import { ref, onMounted, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatLocalDateTime } from '@/utils';
+import { compareNames } from '@/stores/files/sorting';
 import { isEditableExtension } from '@/config/editor';
 import {
   getMyShares,
@@ -156,7 +157,7 @@ const visibleShares = computed(() => {
   // Sorting
   list.sort((a, b) => {
     if (sortMode.value === 'label') {
-      return getShareLabel(a).localeCompare(getShareLabel(b));
+      return compareNames(getShareLabel(a), getShareLabel(b));
     }
 
     const timeA = getRecentTimestamp(a);
