@@ -6,6 +6,60 @@ Releases up to v2.0.7 were made upstream, at https://github.com/vikramsoni2/next
 
 Releases are listed newest to oldest.
 
+## v4.5.0 (2026-12-11)
+
+[GitHub release](https://github.com/cerede2000/NextExplorer/releases/tag/v4.5.0)
+
+### The view a public share opens in
+
+How a folder looked was only ever an account preference, read through
+`/api/settings` — a request somebody holding a share link never makes. An
+administrator had no way to say how a shared folder should open.
+
+`GUEST_DEFAULT_VIEW` (`grid`, `list`, `tab` or `photos`) now decides it, and
+locks the choice when set. Without the variable, **Settings → Guests** decides,
+and with neither, the grid. The answer travels with `/api/features`, which is
+public and already served under a share's address. It applies to somebody with
+no account: a signed-in reader who opens a public link keeps their own
+preference.
+
+Two things had to be settled for it to be usable. A share of documents opened
+in the photos view was an empty page, so a visitor's default of photos falls
+back to the grid when the folder holds no image or video — a view the visitor
+picked is never given up this way. And a visitor's own choice was not kept at
+all: it went back to the default at every navigation. It is now kept per folder
+for the visit, in the tab's session storage and never in local storage, since
+the paths it is keyed by carry the share's token.
+
+### Names sorted the way people count
+
+The file list compared names as plain text, so `26.10.5` came before `26.9.5`.
+Names now sort naturally — numbers by value — on every surface that lists
+them: the folder, search results, archive listings, the volume folder browser,
+the trash, the excluded paths and the share lists. Ties the natural order
+leaves (`f02` and `f2`, `a` and `A`) are broken so the order is total and never
+depends on what the disk returned. The order is the same on every screen,
+whatever the browser's or the server's language.
+
+### Fixes
+
+- **The tabs setting was never saved.** Settings → Tabs, shipped in 4.4.0,
+  answered as if it had saved how many tabs a row may hold and dropped it. It
+  is saved now, and the page reads back what was stored.
+- **Copies between disks showed no progress.** rsync 3.5.2, the version the
+  image's Alpine base now ships, writes its byte count with a unit attached,
+  which the progress reader did not accept: every native copy showed 0 bytes
+  and 0% until it landed. The data, the sizes and cancellation were never
+  affected. The progress is read again, and CI now fails if rsync's output
+  stops being readable rather than only checking that rsync runs.
+
+### Under the hood
+
+- Tests run on Vitest 5, with coverage floors raised to what is actually
+  covered, and the folder toolbar — previously untested — held by tests.
+- A browser test of resumed uploads that could fail on timing is made
+  deterministic.
+
 ## v4.4.0 (2026-10-28)
 
 [GitHub release](https://github.com/cerede2000/NextExplorer/releases/tag/v4.4.0)
